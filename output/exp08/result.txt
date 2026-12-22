@@ -1,0 +1,29 @@
+spark://spark-master:7077
+Worker 列表（Master Web UI）
+172.28.0.3:33779    ALIVE    1 core    1024 MiB
+172.28.0.4:34843    ALIVE    1 core    1024 MiB
+
+[等待中] 已注册 Executor 数: 0 / 期望: 2
+[等待中] 已注册 Executor 数: 2 / 期望: 2
+
+Cluster Information:
+- Number of executors (不含 Driver): 2
+- Executor/Driver 记录总数: 3
+
+Executor 0:
+- ID: 1
+- Host: 172.28.0.4:43085
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 1
+
+Executor 1:
+- ID: 0
+- Host: 172.28.0.3:32851
+- Active: True
+- Memory Used: 0 / 455501414
+- Cores: 1
+
+Driver:
+- Host: spark-driver:40495
+- Cores: 0

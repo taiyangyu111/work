@@ -1,0 +1,60 @@
+name: exp08
+
+x-worker: &worker
+  image: spark:3.5.7-python3
+  depends_on: [spark-master]
+  command:
+    - /opt/spark/bin/spark-class
+    - org.apache.spark.deploy.worker.Worker
+    - --cores
+    - "1"
+    - --memory
+    - 1g
+    - --work-dir
+    - /tmp/spark-work
+    - spark://spark-master:7077
+
+services:
+  spark-master:
+    image: spark:3.5.7-python3
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - |
+          import json, urllib.request
+          with urllib.request.urlopen("http://localhost:8080/json/", timeout=3) as r:
+              workers = json.load(r)["workers"]
+          assert len({w["host"] for w in workers if w["state"] == "ALIVE"}) == 2
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  spark-worker-1:
+    <<: *worker
+    hostname: spark-worker-1
+
+  spark-worker-2:
+    <<: *worker
+    hostname: spark-worker-2
+
+  driver:
+    image: exp08-driver:3.5.7
+    pull_policy: never
+    hostname: spark-driver
+    depends_on:
+      spark-master:
+        condition: service_healthy
+      spark-worker-1:
+        condition: service_started
+      spark-worker-2:
+        condition: service_started
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    command: ["sleep", "infinity"]

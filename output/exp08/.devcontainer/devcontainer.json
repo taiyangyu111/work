@@ -1,0 +1,19 @@
+{
+  "name": "EXP08 PySpark",
+  "initializeCommand": ["docker", "build", "-t", "exp08-driver:3.5.7", ".devcontainer"],
+  "dockerComposeFile": "../compose.yaml",
+  "service": "driver",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      }
+    }
+  }
+}
